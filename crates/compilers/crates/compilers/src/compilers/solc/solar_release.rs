@@ -23,7 +23,8 @@ const REQUEST_TIMEOUT: Duration = Duration::from_secs(600);
 
 /// The target of the Solar release archive for this platform.
 ///
-/// Linux x86_64 uses the static musl build, which has no glibc version requirement.
+/// Linux x86_64 uses the static musl build, which has no glibc version requirement. Windows ARM64
+/// uses the x86_64 build through emulation, as Solar publishes no native build for it.
 const RELEASE_TARGET: Option<&str> = if cfg!(all(target_os = "macos", target_arch = "aarch64")) {
     Some("aarch64-apple-darwin")
 } else if cfg!(all(target_os = "macos", target_arch = "x86_64")) {
@@ -32,7 +33,7 @@ const RELEASE_TARGET: Option<&str> = if cfg!(all(target_os = "macos", target_arc
     Some("x86_64-unknown-linux-musl")
 } else if cfg!(all(target_os = "linux", target_arch = "aarch64", target_env = "gnu")) {
     Some("aarch64-unknown-linux-gnu")
-} else if cfg!(all(target_os = "windows", target_arch = "x86_64")) {
+} else if cfg!(all(target_os = "windows", any(target_arch = "x86_64", target_arch = "aarch64"))) {
     Some("x86_64-pc-windows-msvc")
 } else {
     None

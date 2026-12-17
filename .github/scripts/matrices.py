@@ -92,10 +92,13 @@ t_macos = Target(
 t_windows = Target(
     "depot-windows-latest-16", "x86_64-pc-windows-msvc", "windows-amd64", z3=False
 )
+t_windows_arm = Target(
+    "windows-11-arm", "aarch64-pc-windows-msvc", "windows-aarch64", z3=False
+)
 if is_pr:
     targets = [t_linux_x86]
 else:
-    targets = [t_linux_x86, t_linux_arm, t_macos, t_windows]
+    targets = [t_linux_x86, t_linux_arm, t_macos, t_windows, t_windows_arm]
 
 # Tests that run the z3 solver. They fail without it, so targets without z3 exclude them. Symbolic
 # CLI tests that need no solver live in `test_cmd::no_z3`, outside this filter.

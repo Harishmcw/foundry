@@ -181,7 +181,7 @@ jobs:
       matrix:
         # Keep PR feedback fast by running the test matrix on Linux only.
         # Pushes to master retain cross-platform coverage.
-        os: ${{ fromJSON(github.event_name == 'pull_request' && '["depot-ubuntu-latest-4"]' || '["depot-ubuntu-latest-4", "macos-latest", "windows-latest"]') }}
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["depot-ubuntu-latest-4"]' || '["depot-ubuntu-latest-4", "macos-latest", "windows-latest", "windows-11-arm"]') }}
         rust: ["stable", "1.100"]
         flags: ["", "--all-features"]
         exclude:

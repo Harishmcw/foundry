@@ -367,6 +367,11 @@ jobs:
             svm_target_platform: windows-amd64
             platform: win32
             arch: amd64
+          - runner: windows-11-arm
+            target: aarch64-pc-windows-msvc
+            svm_target_platform: windows-aarch64
+            platform: win32
+            arch: arm64
     steps:
       - name: Secure runner
         uses: tempoxyz/gh-actions/actions/secure-runner@2ab28a31ae569be9f780c7675b684471060afa40
